@@ -3,18 +3,19 @@
  *
  * Adapted from /usr/lib/pi/examples/extensions/jev-router.ts to this user's model set:
  *
- * - The Jev classifier (opencode/jev-1.13, fallback opencode/jev-1.13-free) rates the first user
- *   message into one of four tiers:
+ * - The Jev classifier (opencode/jev-1.13, fallback opencode/jev-1.13-free) rates every new user
+ *   request into one of four tiers:
  *     trivial  -> opencode-go/glm-5.3-flash      (plans AND implements, stays put)
  *     routine  -> opencode-go/mimo-v2.6-pro      (plans AND implements, stays put)
  *     hard     -> opencode-go/kimi-k3.1-pro      (plans AND implements, stays put)
  *     frontier -> opencode/gpt-6.1-sol plans, then after the first successful edit/write the
  *                 rest of the turn switches to opencode-go/kimi-k3.1-pro (single cache miss)
- * - If the classifier is unavailable, falls back to `hard` (kimi-k3.1-pro).
+ * - If the classifier is unavailable or uncertain, falls back to `routine` (mimo-v2.6-pro).
  * - Compaction/summary and other out-of-loop (`direct`) requests go to opencode-go/glm-5.3-flash.
  *
  * The phase is router state: Pi stores it on the session branch, so it follows the session tree
- * and survives compaction. The selected thinking level passes through to the chosen model.
+ * and survives compaction. Every user request is reclassified; continuations and retries retain
+ * the current request's model. The selected thinking level passes through to the chosen model.
  *
  * Requires opencode credentials (OPENCODE_API_KEY). Select with: --model jev/auto or /model.
  */
@@ -65,19 +66,12 @@ function editedThisTurn(messages: readonly Message[]): boolean {
 		.some((message) => message.role === "toolResult" && EDIT_TOOLS.has(message.toolName) && !message.isError);
 }
 
-/** Tier for a new session: rated by the Jev classifier, `hard` when Jev is unavailable. */
+/** Tier for a new user request: rated by Jev, `routine` when unavailable or uncertain. */
 async function chooseTier(request: JevRequest, ctx: ExtensionContext): Promise<Tier> {
-	// Keep a tier model the session already uses, so switching to jev/auto costs no cache miss.
-	const previous = request.previous?.model;
-	if (previous?.id === TRIVIAL) return "trivial";
-	if (previous?.id === ROUTINE) return "routine";
-	if (previous?.id === HARD) return "hard";
-	if (previous?.id === FRONTIER) return "frontier";
-
 	const jev =
 		ctx.modelRegistry.findOfType("classifier", ZEN === "opencode" ? "opencode" : "opencode", "jev-1.13") ??
 		ctx.modelRegistry.findOfType("classifier", "opencode", "jev-1.13-free");
-	if (!jev) return "hard";
+	if (!jev) return "routine";
 	const result = await ctx.modelRegistry.classify(
 		jev,
 		{
@@ -89,7 +83,7 @@ async function chooseTier(request: JevRequest, ctx: ExtensionContext): Promise<T
 					criteria: {
 						trivial: "Typos, small config or text edits, quick questions, and simple reviews",
 						routine: "Ordinary features and straightforward but non-trivial coding work",
-						hard: "Subtle design, cross-cutting changes, or hard debugging and terminal work",
+						hard: "Subtle design, cross-cutting changes, or genuinely difficult debugging",
 						frontier: "High-stakes architecture or genuinely novel/frontier reasoning",
 					},
 				},
@@ -98,12 +92,12 @@ async function chooseTier(request: JevRequest, ctx: ExtensionContext): Promise<T
 		{ signal: request.signal },
 	);
 	const answer = result.stopReason === "stop" ? result.answers.tier : undefined;
-	if (answer?.type !== "choice") return "hard";
+	if (answer?.type !== "choice") return "routine";
 	const probs = answer.probabilities as Partial<Record<Tier, number>>;
 	const ranked = (["frontier", "hard", "routine", "trivial"] as Tier[])
 		.map((t) => [t, probs[t] ?? 0] as const)
 		.sort((a, b) => b[1] - a[1]);
-	return ranked[0][1] >= 0.5 ? ranked[0][0] : "hard";
+	return ranked[0][1] >= 0.5 ? ranked[0][0] : "routine";
 }
 
 /** Initial router state for a tier. */
@@ -125,7 +119,7 @@ export default function (pi: ExtensionAPI) {
 			if (request.reason === "direct") return routeTo(request, ctx, GO, CHEAP);
 
 			const state = request.state;
-			if (!state) {
+			if (!state || request.reason === "user") {
 				const tier = await chooseTier(request, ctx);
 				return routeTo(request, ctx, tier === "frontier" ? ZEN : GO, tierState(tier).model, tierState(tier));
 			}
