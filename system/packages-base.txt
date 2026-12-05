@@ -1,0 +1,38 @@
+# Appended verbatim to system/dotfiles-packages.txt by `just packages-aggregate`.
+# Hand-maintained: single-config stow packages + general/meta packages that don't
+# belong to any one stow package. Edit freely, then re-run `just packages-aggregate`.
+# (Inline "# comment" after a package name is fine — the install recipe strips it.)
+
+## Single-config stow packages (stow pkg name = the program itself)
+atuin
+bat
+btop
+fastfetch
+fd
+htop
+keepassxc
+lazygit
+nix
+procs
+ripgrep
+starship
+vesktop-bin
+zen-browser-bin
+xdg-user-dirs
+opentabletdriver
+
+## AUR single-config
+pi-bin
+qmd
+slskd
+
+## General / meta (not tied to a stow package)
+stow                   # installs the dotfiles
+just                   # runs the repo justfile
+lact                   # daemon-configs/lact (synced via just)
+coolercontrol          # daemon-configs/coolercontrol
+catppuccin-gtk-theme-mocha
+catppuccin-cursors-mocha
+papirus-folders-catppuccin-git
+syncthing
+python-lnxlink         # config at ~/.config/lnxlink (unmanaged, has secrets)
