@@ -1,0 +1,43 @@
+@author "Dustin Pilgrim"
+@description "Lightweight feature packed idle manager for Wayland"
+
+default:
+  enable_loginctl_integration true
+  enable_dbus_inhibit true
+  pre_suspend_command "pidof hyprlock || hyprlock"
+  prepare_sleep_command "pidof hyprlock || hyprlock"
+  monitor_gamepad true
+  monitor_games true
+  game_blacklist [ ]
+  extra_games [ ]
+  pause_on_lid_close true
+  monitor_media true
+  ignore_remote_media true # ignore remote players (spotify/kdeconnect/etc.)
+  suspend_inhibit_media [ ]
+  notify_on_unpause true
+  notify_before_action true
+  inhibit_apps [
+    "vlc"
+    "mpv"
+    "stremio"
+    "hayase"
+  ]
+
+  suspend_inhibit_apps [ "pi" "cachy-update" ]
+
+  lock_screen:
+    timeout 300 # 5 minute(s)
+    command "pidof hyprlock || hyprlock"
+  end
+
+  dpms:
+    timeout 60 # 1 minute(s) after lock
+    command "brightnessctl -s set 10"
+    resume_command "brightnessctl -r"
+  end
+
+  suspend:
+    timeout 240 # 4 minute(s) after dpms
+    command "systemctl suspend"
+  end
+end
