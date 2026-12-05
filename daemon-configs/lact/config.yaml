@@ -14,12 +14,13 @@ gpus:
       interval_ms: 500
       curve:
         30: 0.3
-        40: 0.4
-        50: 0.6
-        55: 0.8
-        60: 1.0
+        50: 0.5
+        55: 0.6
+        60: 0.75
+        70: 1.0
       spindown_delay_ms: 5000
-      change_threshold: 2
+      change_threshold: 3
+    power_mizer_mode: Auto
     power_cap: 150.0
     min_core_clock: 180
     max_core_clock: 2950
