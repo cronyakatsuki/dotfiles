@@ -1,0 +1,8 @@
+# Deps for the qt6ct stow package (style/icon theme referenced by qt6ct.conf).
+
+## Repo (pacman)
+qt6ct
+papirus-icon-theme
+
+## AUR (paru)
+darkly-bin            # style=Darkly

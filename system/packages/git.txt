@@ -1,0 +1,5 @@
+# Deps for the git stow package (delta pager referenced by config).
+
+## Repo (pacman)
+git
+git-delta

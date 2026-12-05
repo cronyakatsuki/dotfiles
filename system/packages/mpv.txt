@@ -1,0 +1,14 @@
+# Deps for the mpv stow package.
+
+## Repo (pacman)
+mpv
+ffmpeg
+
+## AUR (paru)
+mpv-uosc
+mpv-thumbfast-git
+mpv-sponsorblock-minimal-git
+mpv-quality-menu-git
+
+## Local
+# trakt-scrobble — vendored in repo (mpv/.config/mpv/scripts/trakt-scrobble, own git repo)

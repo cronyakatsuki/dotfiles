@@ -1,0 +1,27 @@
+# Deps for the zsh stow package (plugins are fetched by zap at first run).
+
+## Repo (pacman)
+zsh
+fzf
+eza
+bat
+fd
+ripgrep
+duf
+dust
+direnv
+zoxide
+atuin
+starship
+pkgfile
+git
+
+## Local
+# zap — git clone zap-zsh/zap -> ~/.local/share/zap; fetched plugins:
+#   zsh-users/{zsh-autosuggestions, zsh-completions, zsh-history-substring-search}
+#   zdharma-continuum/fast-syntax-highlighting
+#   hlissner/zsh-autopair
+#   MichaelAquilina/zsh-you-should-use
+#   zap-zsh/{completions, exa, fzf, vim}
+#   chivalryq/git-alias
+#   cronyakatsuki/supercharge

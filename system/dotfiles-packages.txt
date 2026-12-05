@@ -1,72 +1,129 @@
-# Dotfiles-only package list — programs + deps referenced by ~/dotfiles configs.
-# NOT the full system explicit list (system/packages-explicit.txt covers that).
-# Repo section = pacman (CachyOS repos), AUR section = paru.
-# EasyEffects plugin suites added 2026-10-22 (mda.lv2 deliberately NOT installed).
+# Dotfiles package list — programs + deps referenced by ~/dotfiles configs.
+# GENERATED: union of system/packages/*.txt (per-stow-package deps), plus the
+# single-config and general sections below. Regenerate after editing those files.
+# Single-config stow packages: stow package name == the program, no extra deps.
 
 ## Repo (pacman)
-zsh
-fzf
-eza
-bat
-fd
-ripgrep
-direnv
-zoxide
+7zip
+adobe-source-serif-fonts
+adwaita-fonts
 atuin
-starship
-fastfetch
-yazi
-pkgfile
-git
-git-delta
-tmux
-lazygit
-procs
-btop
-htop
-mpv
-yt-dlp
-easyeffects
-lsp-plugins-lv2
+bat
+beets
+brightnessctl
 calf
 deepfilternet-ladspa
-keepassxc
-ghostty
-just
-xdg-user-dirs
-stow
-lact
-coolercontrol
-nix
-mangohud
-lib32-mangohud
-v4l-utils
-gamescope
-papirus-icon-theme
-vulkan-headers
+direnv
+duf
+dust
+easyeffects
+eza
+fd
 ffmpeg
 ffmpegthumbnailer
-7zip
-wl-clipboard
+fontconfig
+fzf
+gamescope
+gamescope-session-cachyos
+ghostty
+git
+git-delta
+github-cli
+grim
+hypridle
+hyprland
+hyprlock
+hyprpolkitagent
+hyprshutdown
+lib32-mangohud
+lsp-plugins-lv2
+lutris
+mangohud
+mpd
+mpdris2-git
+mpv
+networkmanager
+ouch
+papirus-icon-theme
+pipewire
+pkgfile
+playerctl
+poppler-glib
+python
+python-audioread
+python-pyacoustid
+qt6ct
+quickshell
+ripgrep
+rmpc
+slurp
+starship
+tmux
 ttf-monaspace-frozen
 ttf-nerd-fonts-symbols-mono
-pipewire
+uwsm
+v4l-utils
+wiremix
 wireplumber
-syncthing
+wl-clipboard
+wlogout
+xdg-desktop-portal-hyprland
+yazi
+yt-dlp
+zoxide
+zsh
 
 ## AUR (paru)
+bluetuith
+clipse
+ctrtool-git
+darkly-bin
+mpv-quality-menu-git
+mpv-sponsorblock-minimal-git
+mpv-thumbfast-git
+mpv-uosc
+python-syncedlyrics
+sesh-bin
+slskd
+spotdl
+stasis
+vicinae-bin
+wbg
+
+## pip
+nvitop
+ytmusicapi
+
+## Single-config stow packages (stow pkg name = the program itself)
+atuin
+bat
+btop
+fastfetch
+fd
+htop
+keepassxc
+lazygit
+nix
+procs
+ripgrep
+starship
+vesktop-bin
+zen-browser-bin
+xdg-user-dirs
+opentabletdriver
+
+## AUR single-config
+pi-bin
+qmd
+slskd
+
+## General / meta (not tied to a stow package)
+stow                   # installs the dotfiles
+just                   # runs the repo justfile
+lact                   # daemon-configs/lact (synced via just)
+coolercontrol          # daemon-configs/coolercontrol
 catppuccin-gtk-theme-mocha
 catppuccin-cursors-mocha
 papirus-folders-catppuccin-git
-vesktop-bin
-opentabletdriver
-sesh
-ouch
-pi-bin
-qmd
-python-lnxlink
-
-## Local/foreign (not repo-installable)
-# zap                — git clone zap-zsh/zap -> ~/.local/share/zap
-# tpm + tmux plugins — tpm/tmux-yank/vim-tmux-navigator/tmux-fzf-url via TPM
-# yazi plugins       — `ya pkg install` per package.toml (untracked)
+syncthing
+python-lnxlink         # config at ~/.config/lnxlink (unmanaged, has secrets)

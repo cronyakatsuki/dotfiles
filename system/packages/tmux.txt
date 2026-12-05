@@ -1,0 +1,11 @@
+# Deps for the tmux stow package.
+
+## Repo (pacman)
+tmux
+fzf
+
+## AUR (paru)
+sesh-bin
+
+## Local
+# tpm + plugins (tmux-yank, vim-tmux-navigator, tmux-fzf-url) via TPM

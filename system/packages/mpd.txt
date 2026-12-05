@@ -1,0 +1,7 @@
+# Deps for the mpd stow package.
+
+## Repo (pacman)
+mpd
+pipewire
+mpdris2-git
+rmpc

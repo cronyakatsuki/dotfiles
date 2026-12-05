@@ -1,0 +1,7 @@
+# Deps for the fontconfig stow package (families aliased in fonts.conf).
+
+## Repo (pacman)
+fontconfig
+adwaita-fonts       # sans-serif -> Adwaita Sans
+adobe-source-serif-fonts  # serif -> Source Serif 4
+ttf-monaspace-frozen      # monospace -> Monaspace Neon Frozen

@@ -1,0 +1,8 @@
+# Deps for the easyeffects stow package (presets use these plugin suites).
+# mda.lv2 deliberately NOT installed.
+
+## Repo (pacman)
+easyeffects
+lsp-plugins-lv2
+calf
+deepfilternet-ladspa

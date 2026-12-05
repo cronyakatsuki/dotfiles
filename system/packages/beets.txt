@@ -1,0 +1,7 @@
+# Deps for the beets stow package (config.yaml plugins: fetchart replaygain chroma musicbrainz).
+
+## Repo (pacman)
+beets
+ffmpeg                 # replaygain backend
+python-pyacoustid      # chroma/AcoustID fingerprinting
+python-audioread

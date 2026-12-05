@@ -1,0 +1,14 @@
+# Deps for the yazi stow package (previews/openers).
+
+## Repo (pacman)
+yazi
+fd
+ripgrep
+fzf
+ffmpegthumbnailer
+poppler-glib
+ouch            # archive preview + extract-here opener
+7zip
+
+## Local
+# plugins via `ya pkg install` per yazi/package.toml (untracked)

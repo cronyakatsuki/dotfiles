@@ -1,0 +1,24 @@
+# Runtime deps for scripts in the bin stow package (~/.local/bin).
+# Best-effort: covers the actively used scripts.
+
+## Repo (pacman)
+python
+v4l-utils             # webcam-preset (v4l2-ctl)
+gamescope             # game-hdr
+lutris                # itch-to-lutris
+github-cli            # gh helpers
+beets                 # ytmusic-sync pipeline
+yt-dlp
+
+## AUR (paru)
+spotdl
+python-syncedlyrics
+ctrtool-git           # 3ds-cia-to-3ds / 3ds-decrypt
+slskd                 # ytmusic-sync (soulseek downloads)
+
+## pip
+nvitop                # bin/nv{itop,smi,isel} wrappers (python -m)
+ytmusicapi            # ytmusic-sync
+
+## Local
+# SoH-Dewey-Bravo.AppImage — vendored in repo

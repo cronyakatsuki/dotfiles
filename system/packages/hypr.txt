@@ -1,0 +1,28 @@
+# Deps for the hypr + gamescope stow packages (Hyprland session).
+
+## Repo (pacman)
+hyprland
+hyprlock
+hypridle
+hyprpolkitagent
+hyprshutdown
+quickshell
+wlogout
+wiremix
+brightnessctl
+playerctl
+grim
+slurp
+wl-clipboard
+uwsm
+xdg-desktop-portal-hyprland
+wireplumber
+networkmanager
+ghostty
+
+## AUR (paru)
+wbg
+clipse
+bluetuith
+vicinae-bin
+stasis    # idle manager, started via systemctl --user start stasis.service

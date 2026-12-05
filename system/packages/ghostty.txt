@@ -1,0 +1,6 @@
+# Deps for the ghostty stow package (fonts referenced by config).
+
+## Repo (pacman)
+ghostty
+ttf-monaspace-frozen
+ttf-nerd-fonts-symbols-mono
