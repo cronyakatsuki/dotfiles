@@ -18,7 +18,7 @@
     "nativeTitleBar": false,
     "plugins": {
         "ChatInputButtonAPI": {
-            "enabled": false
+            "enabled": true
         },
         "CommandsAPI": {
             "enabled": true
@@ -27,19 +27,19 @@
             "enabled": false
         },
         "MemberListDecoratorsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessageAccessoriesAPI": {
             "enabled": true
         },
         "MessageDecorationsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessageEventsAPI": {
             "enabled": true
         },
         "MessagePopoverAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessageUpdaterAPI": {
             "enabled": false
@@ -54,10 +54,10 @@
             "enabled": false
         },
         "AddAttachments": {
-            "enabled": false
+            "enabled": true
         },
         "AlwaysAnimate": {
-            "enabled": false
+            "enabled": true
         },
         "AlwaysExpandRoles": {
             "enabled": false
@@ -66,49 +66,49 @@
             "enabled": false
         },
         "AnonymiseFileNames": {
-            "enabled": false
+            "enabled": true
         },
         "WebRichPresence (arRPC)": {
             "enabled": false
         },
         "BetterFolders": {
-            "enabled": false
+            "enabled": true
         },
         "BetterGifAltText": {
-            "enabled": false
+            "enabled": true
         },
         "BetterGifPicker": {
-            "enabled": false
+            "enabled": true
         },
         "BetterRoleContext": {
-            "enabled": false
+            "enabled": true
         },
         "BetterRoleDot": {
-            "enabled": false
+            "enabled": true
         },
         "BetterSessions": {
-            "enabled": false
+            "enabled": true
         },
         "BetterSettings": {
-            "enabled": false
+            "enabled": true
         },
         "BetterUploadButton": {
-            "enabled": false
+            "enabled": true
         },
         "BiggerStreamPreview": {
-            "enabled": false
+            "enabled": true
         },
         "BlurNSFW": {
-            "enabled": false
+            "enabled": true
         },
         "CallTimer": {
             "enabled": false
         },
         "CharacterCounter": {
-            "enabled": false
+            "enabled": true
         },
         "ClearURLs": {
-            "enabled": false
+            "enabled": true
         },
         "ClientTheme": {
             "enabled": false
@@ -117,7 +117,7 @@
             "enabled": false
         },
         "ConsoleJanitor": {
-            "enabled": false
+            "enabled": true
         },
         "ConsoleShortcuts": {
             "enabled": false
@@ -126,7 +126,7 @@
             "enabled": false
         },
         "CopyFileContents": {
-            "enabled": false
+            "enabled": true
         },
         "CopyStickerLinks": {
             "enabled": false
@@ -147,19 +147,19 @@
             "enabled": false
         },
         "Dearrow": {
-            "enabled": false
+            "enabled": true
         },
         "Decor": {
             "enabled": false
         },
         "DirectFileDownload": {
-            "enabled": false
+            "enabled": true
         },
         "DisableCallIdle": {
             "enabled": false
         },
         "DontRoundMyTimestamps": {
-            "enabled": false
+            "enabled": true
         },
         "Experiments": {
             "enabled": false
@@ -168,28 +168,28 @@
             "enabled": false
         },
         "FakeNitro": {
-            "enabled": false
+            "enabled": true
         },
         "FakeProfileThemes": {
             "enabled": false
         },
         "FavoriteEmojiFirst": {
-            "enabled": false
+            "enabled": true
         },
         "FixCodeblockGap": {
-            "enabled": false
+            "enabled": true
         },
         "FixImagesQuality": {
-            "enabled": false
+            "enabled": true
         },
         "FixSpotifyEmbeds": {
-            "enabled": false
+            "enabled": true
         },
         "FixYoutubeEmbeds": {
             "enabled": false
         },
         "ForceOwnerCrown": {
-            "enabled": false
+            "enabled": true
         },
         "FriendInvites": {
             "enabled": false
@@ -201,7 +201,7 @@
             "enabled": false
         },
         "GameActivityToggle": {
-            "enabled": false
+            "enabled": true
         },
         "GifPaste": {
             "enabled": false
@@ -243,7 +243,7 @@
             "enabled": false
         },
         "MemberCount": {
-            "enabled": false
+            "enabled": true
         },
         "MentionAvatars": {
             "enabled": false
@@ -315,7 +315,7 @@
             "enabled": false
         },
         "OnePingPerDM": {
-            "enabled": false
+            "enabled": true
         },
         "oneko": {
             "enabled": false
@@ -348,7 +348,7 @@
             "enabled": false
         },
         "PlatformIndicators": {
-            "enabled": false
+            "enabled": true
         },
         "PreviewMessage": {
             "enabled": false
@@ -384,7 +384,7 @@
             "enabled": false
         },
         "RoleColorEverywhere": {
-            "enabled": false
+            "enabled": true
         },
         "SecretRingToneEnabler": {
             "enabled": false
@@ -414,7 +414,7 @@
             "enabled": false
         },
         "ShowMeYourName": {
-            "enabled": false
+            "enabled": true
         },
         "ShowTimeoutDuration": {
             "enabled": false
@@ -483,10 +483,10 @@
             "enabled": false
         },
         "ValidReply": {
-            "enabled": false
+            "enabled": true
         },
         "ValidUser": {
-            "enabled": false
+            "enabled": true
         },
         "VoiceChatDoubleClick": {
             "enabled": false
@@ -513,13 +513,16 @@
             "enabled": false
         },
         "WebKeybinds": {
-            "enabled": true
+            "enabled": true,
+            "showNavigationButtons": true,
+            "overrideCommonKeybinds": true
         },
         "WebScreenShareFixes": {
-            "enabled": true
+            "enabled": true,
+            "betterCodecs": false
         },
         "WhoReacted": {
-            "enabled": false
+            "enabled": true
         },
         "XSOverlay": {
             "enabled": false
@@ -534,10 +537,10 @@
             "enabled": false
         },
         "BetterSearch": {
-            "enabled": false
+            "enabled": true
         },
         "BetterYouTubeEmbeds": {
-            "enabled": false
+            "enabled": true
         },
         "EditUsers": {
             "enabled": false
@@ -547,6 +550,40 @@
         },
         "MutedServersActivityBadge": {
             "enabled": false
+        },
+        "NoTrack": {
+            "enabled": true,
+            "disableAnalytics": true,
+            "allowBadgeTracking": true
+        },
+        "Settings": {
+            "enabled": true,
+            "settingsLocation": "aboveNitro",
+            "includeVencordInfoWhenCopying": true
+        },
+        "ConcatenatedComponentExtractor": {
+            "enabled": true
+        },
+        "ContextMenuAPI": {
+            "enabled": true
+        },
+        "DisableDeepLinks": {
+            "enabled": true
+        },
+        "FixDiscordCss": {
+            "enabled": true
+        },
+        "NoticesAPI": {
+            "enabled": true
+        },
+        "SupportHelper": {
+            "enabled": true
+        },
+        "VesktopPatches": {
+            "enabled": true
+        },
+        "WebContextMenus": {
+            "enabled": true
         }
     },
     "uiElements": {
@@ -563,7 +600,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1796300913741
+        "settingsSyncVersion": 1796499855971
     },
     "disableBackgroundOptimization": true
 }
