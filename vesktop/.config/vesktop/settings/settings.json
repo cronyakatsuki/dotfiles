@@ -36,7 +36,7 @@
             "enabled": false
         },
         "MessageEventsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessagePopoverAPI": {
             "enabled": false
@@ -532,6 +532,21 @@
         },
         "ExpressionManager": {
             "enabled": false
+        },
+        "BetterSearch": {
+            "enabled": false
+        },
+        "BetterYouTubeEmbeds": {
+            "enabled": false
+        },
+        "EditUsers": {
+            "enabled": false
+        },
+        "JumpToTop": {
+            "enabled": false
+        },
+        "MutedServersActivityBadge": {
+            "enabled": false
         }
     },
     "uiElements": {
@@ -548,6 +563,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1793467059292
-    }
+        "settingsSyncVersion": 1796300913741
+    },
+    "disableBackgroundOptimization": true
 }
