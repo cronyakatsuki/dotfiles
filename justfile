@@ -104,7 +104,7 @@ packages-install:
 # After this, manual steps still required — see the file's Local/foreign section.
 packages-dotfiles-install:
     # strips inline comments + skips the pip section (pip names, not paru targets)
-    awk '/^## pip/{skip=1; next} /^## /{skip=0; next} !skip {sub(/#.*/, ""); if (NF) print}' system/dotfiles-packages.txt > /tmp/dotfiles-pkgs.txt
+    awk '/^## pip/{skip=1; next} /^## /{skip=0; next} !skip {sub(/#.*/, ""); gsub(/^[ \t]+|[ \t]+$/, ""); if (NF) print}' system/dotfiles-packages.txt > /tmp/dotfiles-pkgs.txt
     xargs -a /tmp/dotfiles-pkgs.txt paru -S --needed
     rm /tmp/dotfiles-pkgs.txt
 
