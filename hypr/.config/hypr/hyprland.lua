@@ -40,7 +40,7 @@ hl.config({
 local app         = "uwsm app --"
 local terminal    = "ghostty"
 local fileManager = terminal .. " -e yazi"
-local menu        = "vicinae toggle"
+local _menu       = "vicinae toggle" -- unused placeholder (was menu cmd)
 local browser     = "zen.desktop"
 
 
@@ -210,7 +210,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(app .. " " .. terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(app .. " " .. browser))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.exec_cmd(app .. " hyprlock"))
-local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd(app .. " wlogout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(app .. " " .. fileManager))
 hl.bind(mainMod .. " + SHIFT + Space", hl.dsp.window.float({ action = "toggle" }))
@@ -369,7 +369,7 @@ end)
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
-local _suppressMaximizeRule = hl.window_rule({
+hl.window_rule({ -- assigned value unused (rule is registered via the call)
   -- Ignore maximize requests from all apps. You'll probably like this.
   name           = "suppress-maximize-events",
   match          = { class = ".*" },
