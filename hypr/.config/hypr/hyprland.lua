@@ -23,7 +23,10 @@ hl.monitor({
 
 hl.config({
   render = {
-    direct_scanout = 2,
+    direct_scanout = 0, -- DS verified engaging on this setup but bugged:
+                        -- frame freezes + black flashes (NVIDIA, 2026-12-06).
+                        -- content=game rules below still gate VRR-only
+                        -- fullscreen game windows.
     cm_auto_hdr = 0,
     non_shader_cm = 2,
   }
@@ -463,48 +466,12 @@ hl.window_rule({
   content = "game",
 })
 
--- Direct scanout for SDR games (osu!): Hyprland can't color-manage an SDR
--- surface onto an HDR output without a shader (DS_BLOCK_CM), so flip the
--- monitor to SDR while osu! runs and restore HDR when it's gone. DS also
--- requires: real fullscreen + content=game + no open special workspaces or
--- notifications on the monitor (nested gamescope can never qualify: its
--- subsurfaces are structurally ineligible). See 2026-12-06 DS investigation.
--- NOTE: DP-2 is hardcoded to match the monitor block above.
-local DS_SDR_CLASSES = { ["osu!"] = true }
-local function dsSetMonitorCm(cm)
-  hl.monitor({
-    output            = "DP-2",
-    mode              = "2560x1440@180",
-    position          = "auto",
-    scale             = "auto",
-    vrr               = true,
-    bitdepth          = 10,
-    cm                = cm,
-    sdr_eotf          = "gamma22",
-    sdrbrightness     = 1.0,
-    sdrsaturation     = 1.1,
-    sdr_max_luminance = 200,
-    max_avg_luminance = 400,
-    max_luminance     = 400,
-    sdr_min_luminance = 0,
-  })
-end
-local function dsIsSdrGame(w)
-  local ok, cls = pcall(function() return w and w.class end)
-  return ok and cls ~= nil and DS_SDR_CLASSES[cls] or false
-end
-hl.on("window.open", function(w)
-  if dsIsSdrGame(w) then dsSetMonitorCm("auto") end
-end)
-hl.on("window.class", function(w)
-  if dsIsSdrGame(w) then dsSetMonitorCm("auto") end
-end)
-hl.on("window.fullscreen", function(w)
-  if dsIsSdrGame(w) then dsSetMonitorCm("auto") end
-end)
-hl.on("window.close", function(w)
-  if dsIsSdrGame(w) then dsSetMonitorCm("hdr") end
-end)
+-- REMOVED 2026-12-06: the osu! DS automation (flip monitor to SDR while
+-- osu! runs, restore HDR on close) — DS did engage end-to-end (verified:
+-- solitary → CM check → scanout) but was bugged in practice: frame freezes
+-- and intermittent black flashes on this NVIDIA setup, so DS is off. The
+-- quickshell notification fix (unmap popup when empty) stays; the content=game
+-- window rules stay (they gate VRR-only fullscreen game windows).
 
 hl.window_rule({
   name              = "clipse-scratchpad",
