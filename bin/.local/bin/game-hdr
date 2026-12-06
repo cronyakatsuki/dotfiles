@@ -39,6 +39,18 @@
 #
 # Everything not matching a flag is treated as the game command itself
 # (i.e. where %command% lands), so unknown game arguments pass through.
+#
+# Proton build note (2026-12-06, Onimusha WotS verified):
+#   --bare + GE-Proton 11-15+  = HDR + correct brightness + Steam overlay +
+#                                Steam Input — the full setup, no gamescope.
+#                                (GE's Wine-Wayland HDR: default Windows-mode
+#                                image descriptions calibrate correctly on
+#                                this display; WINE_WAYLAND_HDR_NATIVE=1 maps
+#                                brightness differently and tints overlays.)
+#   --bare + proton-cachyos-slr = HDR correct, overlay/input dead.
+#   --bare + Valve Experimental = overlay/input work, no HDR.
+#   nested gamescope (any)     = HDR broken upstream (8-bit PQ host buffers,
+#                                see gamescope issue filed 2026-12-06).
 
 RES="2560x1440"
 NITS="200"
