@@ -21,6 +21,11 @@
 #   --no-vrr           drop --adaptive-sync
 #   --grab-cursor      force Gamescope relative mouse capture
 #   --lite             no gamescope at all: env + game-performance only
+#   --bare             bare Hyprland HDR: like --lite, but the game presents
+#                      HDR straight to Hyprland (DXVK_HDR + ENABLE_HDR_WSI +
+#                      Wine Wayland driver via PROTON_ENABLE_WAYLAND). Skips
+#                      nested gamescope entirely — avoids its tone mapping
+#                      crushing HDR calibration patterns (2026-12-06)
 #   --wd-off           append /WineDetectionEnabled:False (fixes startup deadlock
 #                      in Denuvo/Wine thread-detection on some RE Engine games,
 #                      e.g. Onimusha: Way of the Sword 2026-10-17)
@@ -34,7 +39,7 @@
 
 RES="2560x1440"
 NITS="200"
-ITM=0; SWAPPER=0; SMOOTH=0; HDR=1; MANGO=1; VRR=1; GRABCURSOR=0; LITE=0; DRY=0; MANGOHUD=0; WDOFF=0; LOWLAT=0; NTSYNC=1
+ITM=0; SWAPPER=0; SMOOTH=0; HDR=1; MANGO=1; VRR=1; GRABCURSOR=0; LITE=0; BARE=0; DRY=0; MANGOHUD=0; WDOFF=0; LOWLAT=0; NTSYNC=1
 DLLOVR=""
 
 while [ $# -gt 0 ]; do
@@ -52,11 +57,12 @@ while [ $# -gt 0 ]; do
 		--no-vrr) VRR=0 ;;
 		--grab-cursor) GRABCURSOR=1 ;;
 		--lite) LITE=1 ;;
+		--bare) BARE=1; LITE=1 ;;
 		--wd-off|--no-winedetect) WDOFF=1 ;;
 	--no-ntsync) NTSYNC=0 ;;
 		--dry) DRY=1 ;;
 		--help|-h)
-			sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'
+			sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'
 			exit 0
 			;;
 		*)
@@ -96,6 +102,13 @@ fi
 if [ "$HDR" -eq 1 ]; then
 	export DXVK_HDR=1
 fi
+if [ "$BARE" -eq 1 ] && [ "$HDR" -eq 1 ]; then
+	# bare Hyprland HDR: expose HDR swapchain/metadata extensions and run
+	# the game on Wine's Wayland driver (XWayland swapchains can't carry
+	# HDR to the compositor, so this is what makes --bare actually HDR).
+	export ENABLE_HDR_WSI=1
+	export PROTON_ENABLE_WAYLAND=1
+fi
 if [ -n "$DLLOVR" ]; then
 	export WINEDLLOVERRIDES="$DLLOVR"
 fi
@@ -127,12 +140,14 @@ if [ "$DRY" -eq 1 ]; then
 	[ "$LOWLAT" -eq 1 ] && echo "  PROTON_DXVK_LOWLATENCY=1"
 	[ "$SMOOTH" -eq 1 ] && echo "  NVPRESENT_ENABLE_SMOOTH_MOTION=1"
 	[ "$HDR" -eq 1 ] && echo "  DXVK_HDR=1"
+	[ "$BARE" -eq 1 ] && [ "$HDR" -eq 1 ] && echo "  ENABLE_HDR_WSI=1"
+	[ "$BARE" -eq 1 ] && [ "$HDR" -eq 1 ] && echo "  PROTON_ENABLE_WAYLAND=1"
 	[ "$MANGOHUD" -eq 1 ] && echo "  MANGOHUD=1"
 	[ -n "$DLLOVR" ] && echo "  WINEDLLOVERRIDES=$DLLOVR"
 	[ -n "$WDARG" ] && echo "  game arg: $WDARG"
 	echo "command:"
 	if [ "$LITE" -eq 1 ]; then
-		echo "  ${WRAP:+$WRAP }$WDARG $*"
+		echo "  ${WRAP:+$WRAP }$WDARG $*"   # --bare runs the same way, just with the HDR-Wayland env above
 	else
 		GS="gamescope -w $W -h $H -W $W -H $H -f"
 		[ "$HDR" -eq 1 ] && GS="$GS --hdr-enabled --hdr-sdr-content-nits $NITS"
