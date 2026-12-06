@@ -12,7 +12,7 @@
 #   --smooth           NVIDIA Smooth Motion (NVPRESENT_ENABLE_SMOOTH_MOTION=1)
 #   --lowlat           proton-cachyos low-latency frame pacing
 #                      (PROTON_VKD3D_LOWLATENCY=1 PROTON_DXVK_LOWLATENCY=1)
-#   --mangohud         MANGOHUD=1 plain overlay (pairs with --lite)
+#   --mangohud         MANGOHUD=1 plain overlay (default in --lite/--bare)
 #   --dll "OVERRIDES"  set WINEDLLOVERRIDES, e.g. --dll "dsound=n,b"
 #   --res WxH          internal+external resolution (default 2560x1440)
 #   --nits N           HDR SDR-content brightness nits (default 200)
@@ -111,6 +111,11 @@ if [ "$BARE" -eq 1 ] && [ "$HDR" -eq 1 ]; then
 fi
 if [ -n "$DLLOVR" ]; then
 	export WINEDLLOVERRIDES="$DLLOVR"
+fi
+if [ "$LITE" -eq 1 ] && [ "$MANGO" -eq 1 ] && [ "$MANGOHUD" -eq 0 ]; then
+	# --bare/--lite: no gamescope = no --mangoapp overlay; default to the
+	# MangoHud layer instead so the overlay still shows (--no-mangoapp opts out).
+	MANGOHUD=1
 fi
 if [ "$MANGOHUD" -eq 1 ]; then
 	export MANGOHUD=1
