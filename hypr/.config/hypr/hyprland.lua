@@ -22,7 +22,11 @@ hl.monitor({
 
 
 hl.config({
-  render = { direct_scanout = 2, cm_auto_hdr = 0 }
+  render = {
+    direct_scanout = 2,
+    cm_auto_hdr = 0,
+    non_shader_cm = 2,
+  }
 })
 
 ---------------------
@@ -432,7 +436,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  match = { class = "steam" },
+  match = { class = "steam" }, -- Steam client itself: NOT game content
   workspace = "6",
 })
 
@@ -441,6 +445,22 @@ hl.window_rule({
   workspace = "6",
   immediate = true,
   no_vrr = true,
+  content = "game", -- content-type game → direct scanout eligible
+})
+
+-- nested gamescope windows: declare game content so they are eligible for
+-- direct scanout (needs render:non_shader_cm=2 for correct HDR metadata
+-- passthrough; note: DS does not fix nested gamescope's 8-bit PQ buffers)
+hl.window_rule({
+  match = { class = "^(gamescope)$" },
+  content = "game",
+})
+
+-- Steam/proton game windows report class steam_app_<appid>: declare game
+-- content so they are eligible for direct scanout too
+hl.window_rule({
+  match = { class = "^(steam_app_[0-9]+)$" },
+  content = "game",
 })
 
 hl.window_rule({
