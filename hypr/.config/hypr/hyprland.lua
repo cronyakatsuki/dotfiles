@@ -24,9 +24,9 @@ hl.monitor({
 hl.config({
   render = {
     direct_scanout = 0, -- DS verified engaging on this setup but bugged:
-                        -- frame freezes + black flashes (NVIDIA, 2026-12-06).
-                        -- content=game rules below still gate VRR-only
-                        -- fullscreen game windows.
+    -- frame freezes + black flashes (NVIDIA, 2026-12-06).
+    -- content=game rules below still gate VRR-only
+    -- fullscreen game windows.
     cm_auto_hdr = 0,
     non_shader_cm = 2,
   }
@@ -40,7 +40,7 @@ hl.config({
 local app         = "uwsm app --"
 local terminal    = "ghostty"
 local fileManager = terminal .. " -e yazi"
-local _menu       = "vicinae toggle" -- unused placeholder (was menu cmd)
+local menu        = "fuzzel" -- unused placeholder (was menu cmd)
 local browser     = "zen.desktop"
 
 
@@ -53,7 +53,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start stasis.service")
   hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
   hl.exec_cmd(app .. " wbg /home/crony/pic/Wallpapers/luffy.png")
-  hl.exec_cmd("systemctl --user start vicinae.service")
   hl.exec_cmd("clipse --listen")
 end)
 
@@ -214,7 +213,7 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd(app .. " wlogout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(app .. " " .. fileManager))
 hl.bind(mainMod .. " + SHIFT + Space", hl.dsp.window.float({ action = "toggle" }))
--- hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(app .. " " .. menu)) -- Vicinae doesn't need a specific binding with hyprland
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(app .. " " .. menu))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + j", hl.dsp.layout("cyclenext"))
@@ -511,12 +510,4 @@ hl.window_rule({
   size              = "60% 90%",
 
   workspace         = "special:net",
-})
-
--- Setup layer rule for vicinae
-hl.layer_rule({
-  match = { namespace = "vicinae" },
-  name = "vicinae-blur",
-  blur = true,
-  ignore_alpha = 0
 })
