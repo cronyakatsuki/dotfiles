@@ -1,0 +1,50 @@
+* {
+    background-image: none;
+    font-family: "MesloLGL Nerd Font Mono";
+    font-size: 24px;
+}
+
+window {
+    background-color: rgba(30, 30, 46, 0.85);   /* ctp base */
+}
+
+button {
+    color: #cdd6f4;                              /* ctp text */
+    background-color: rgba(49, 50, 68, 0.6);     /* ctp surface0 */
+    border: 3px solid rgba(137, 180, 250, 0.2);  /* ctp blue, dim */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    border-radius: 16px;
+    outline-style: none;
+    margin: 12px;
+    transition: all 0.2s ease-in-out;
+}
+
+button:focus, button:active {
+    color: #1e1e2e;
+    background-color: #b4befe;                   /* ctp lavender */
+    border: 3px solid #b4befe;
+}
+
+button:hover {
+    color: #cdd6f4;
+    background-color: rgba(137, 180, 250, 0.25);
+    border: 3px solid #b4befe;
+}
+
+#lock {
+    background-image: image(url("/usr/share/wlogout/icons/lock.png"));
+}
+#logout {
+    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
+}
+#suspend {
+    background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
+}
+#reboot {
+    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
+}
+#shutdown {
+    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
+}
