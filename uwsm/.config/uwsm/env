@@ -1,0 +1,20 @@
+# UWSM session environment (sourced for all uwsm-managed compositor sessions)
+# Wiki: https://wiki.hypr.land/useful-utilities/uwsm/ and https://wiki.hypr.land/Nvidia/
+
+# NVIDIA (current wiki guidance; GBM_BACKEND and cursor hacks are obsolete)
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+export LIBVA_DRIVER_NAME=nvidia
+# VA-API backend for when libva-nvidia-driver gets installed (video accel phase)
+export NVD_BACKEND=direct
+# Native Wayland for Electron/CEF apps (ghostty is native already, this is for the rest)
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+ 
+
+# Cursor settings
+export XCURSOR_THEME="catppuccin-mocha-rosewater-cursors"
+export HYPRCURSOR_THEME="catppuccin-mocha-rosewater-cursors"
+export XCURSOR_SIZE=24
+export HYPRCURSOR_SIZE=24
+
+# QT6 theme
+export QT_QPA_PLATFORMTHEME=qt6ct
