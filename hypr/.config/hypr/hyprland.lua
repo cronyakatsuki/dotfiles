@@ -94,7 +94,7 @@ hl.config({
       new_optimizations = true,
       xray = false,
     },
-    rounding = 25,
+    rounding = 10,
     rounding_power = 2,
 
     dim_inactive = true,
