@@ -37,7 +37,7 @@ hl.config({
 local app         = "uwsm app --"
 local terminal    = "ghostty"
 local fileManager = terminal .. " -e yazi"
-local menu        = "fuzzel" -- unused placeholder (was menu cmd)
+local menu        = "qs ipc call applauncher toggle"
 local browser     = "zen.desktop"
 
 
