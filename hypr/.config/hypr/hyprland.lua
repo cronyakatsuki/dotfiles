@@ -52,8 +52,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("uwsm app -- quickshell")
   hl.exec_cmd("systemctl --user start stasis.service")
   hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
-  hl.exec_cmd(app .. " wbg /home/crony/pic/Wallpapers/luffy.png")
   hl.exec_cmd("clipse --listen")
+  hl.exec_cmd(app .. " awww-daemon")
 end)
 
 -----------------------
@@ -510,4 +510,12 @@ hl.window_rule({
   size              = "60% 90%",
 
   workspace         = "special:net",
+})
+
+-- Enable blur for fuzzel
+hl.layer_rule({
+  match = { namespace = "launcher" },
+  name = "fuzzel-blur",
+  blur = true,
+  ignore_alpha = 0,
 })
