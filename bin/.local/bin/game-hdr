@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# game-hdr — one place for the shared Steam launch chain.
-# Replaces the long per-game launch options: gamescope + HDR + ntsync
-# + the Big-Picture-Mode LD_PRELOAD fix, all defined once here.
+# game-hdr — shared Steam launch chain (gamescope + HDR + ntsync + BPM LD_PRELOAD fix), defined once.
 #
 # Steam launch options usage:
 #   game-hdr [flags] %command%
@@ -21,36 +19,23 @@
 #   --no-vrr           drop --adaptive-sync
 #   --grab-cursor      force Gamescope relative mouse capture
 #   --lite             no gamescope at all: env + game-performance only
-#   --bare             bare Hyprland HDR: like --lite, but the game presents
-#                      HDR straight to Hyprland (DXVK_HDR + ENABLE_HDR_WSI +
-#                      Wine Wayland driver via PROTON_ENABLE_WAYLAND). Skips
-#                      nested gamescope entirely — avoids its tone mapping
-#                      crushing HDR calibration patterns (2026-12-06)
-#   --wd-off           append /WineDetectionEnabled:False (fixes startup deadlock
-#                      in Denuvo/Wine thread-detection on some RE Engine games,
-#                      e.g. Onimusha: Way of the Sword 2026-10-17)
-#   --no-ntsync        export PROTON_NO_NTSYNC=1 (Onimusha WotS ntsync_schedule
-#                      launch deadlock 2026-10-23; pairs with --wd-off there)
+#   --bare             bare Hyprland HDR: like --lite, game presents HDR straight
+#                      to Hyprland (skips nested gamescope's tone mapping)
+#   --wd-off           append /WineDetectionEnabled:False (fixes Denuvo/Wine
+#                      thread-detection deadlock in some RE Engine games)
+#   --no-ntsync        export PROTON_NO_NTSYNC=1 (avoids ntsync_schedule launch
+#                      deadlock; pairs with --wd-off)
 #   --dry              print the command + env that would run, then exit
-#   --wdebug           WAYLAND_DEBUG=1 capture (nested: gamescope only;
-#                      --bare: the game itself) to
+#   --wdebug           WAYLAND_DEBUG=1 capture to
 #                      $XDG_STATE_HOME/game-hdr/wayland-debug.log
 #   --help             show this help
 #
 # Everything not matching a flag is treated as the game command itself
 # (i.e. where %command% lands), so unknown game arguments pass through.
 #
-# Proton build note (2026-12-06, Onimusha WotS verified):
-#   --bare + GE-Proton 11-15+  = HDR + correct brightness + Steam overlay +
-#                                Steam Input — the full setup, no gamescope.
-#                                (GE's Wine-Wayland HDR: default Windows-mode
-#                                image descriptions calibrate correctly on
-#                                this display; WINE_WAYLAND_HDR_NATIVE=1 maps
-#                                brightness differently and tints overlays.)
-#   --bare + proton-cachyos-slr = HDR correct, overlay/input dead.
-#   --bare + Valve Experimental = overlay/input work, no HDR.
-#   nested gamescope (any)     = HDR broken upstream (8-bit PQ host buffers,
-#                                see gamescope issue filed 2026-12-06).
+# --bare proton matrix: GE-Proton 11-15+ = full setup (WINE_WAYLAND_HDR_NATIVE=1
+# tints overlays — leave off); proton-cachyos-slr = no overlay/input;
+# Valve Experimental = no HDR; nested gamescope = HDR broken upstream (8-bit PQ).
 
 RES="2560x1440"
 NITS="200"
@@ -109,19 +94,16 @@ if [ "$LOWLAT" -eq 1 ]; then
 	export PROTON_DXVK_LOWLATENCY=1
 fi
 if [ "$NTSYNC" -eq 0 ]; then
-	# wineserver only reads PROTON_NO_NTSYNC (ntsync is ON by default when
-	# /dev/ntsync exists; PROTON_ENABLE_NTSYNC is ignored by this wine build).
-	# Onimusha WotS ntsync_schedule deadlock: kernel 7.3.0-3 + proton-cachyos-slr
-	# 11.0-20261015, 2026-10-23.
+	# wineserver only reads PROTON_NO_NTSYNC (ntsync is ON when /dev/ntsync
+	# exists; PROTON_ENABLE_NTSYNC is ignored by this wine build)
 	export PROTON_NO_NTSYNC=1
 fi
 if [ "$HDR" -eq 1 ]; then
 	export DXVK_HDR=1
 fi
 if [ "$BARE" -eq 1 ] && [ "$HDR" -eq 1 ]; then
-	# bare Hyprland HDR: expose HDR swapchain/metadata extensions and run
-	# the game on Wine's Wayland driver (XWayland swapchains can't carry
-	# HDR to the compositor, so this is what makes --bare actually HDR).
+	# bare Hyprland HDR: HDR swapchain extensions + Wine Wayland driver
+	# (XWayland swapchains can't carry HDR to the compositor)
 	export ENABLE_HDR_WSI=1
 	export PROTON_ENABLE_WAYLAND=1
 fi
@@ -137,9 +119,7 @@ if [ "$MANGOHUD" -eq 1 ]; then
 	export MANGOHUD=1
 fi
 
-# Performance-profile wrapper (CachyOS's game-performance; portable — only needs
-# power-profiles-daemon or TLP). Used only when present, so the script works
-# unchanged on distros that don't ship it (e.g. aerynOS).
+# Performance-profile wrapper (game-performance); used only when present
 WRAP=""
 if command -v game-performance >/dev/null 2>&1; then
 	WRAP="game-performance"
@@ -200,9 +180,7 @@ if [ "$LITE" -eq 1 ]; then
 	fi
 fi
 
-# full chain, byte-faithful to the proven launch options:
-# LD_PRELOAD cleared for gamescope itself (Big Picture Mode fix),
-# then re-applied to the game via env after gamescope's '--'
+# LD_PRELOAD cleared for gamescope (Big Picture fix), re-applied to the game after gamescope's '--'
 GS="gamescope -w $W -h $H -W $W -H $H -f"
 if [ "$HDR" -eq 1 ]; then
 	GS="$GS --hdr-enabled --hdr-sdr-content-nits $NITS"

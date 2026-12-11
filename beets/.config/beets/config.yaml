@@ -21,9 +21,7 @@ fetchart:
   cover_format: JPEG
 
 match:
-  # yt-dlp fallback files carry CV-credit artist strings that inflate distance
-  # even on fingerprint-verified matches; 0.5 lets AcoustID-confirmed candidates
-  # apply in quiet mode. Tag-clean soulseek rips match well below this anyway.
+  # yt-dlp CV-credit artist strings inflate distance; 0.5 lets AcoustID-confirmed candidates apply in quiet mode
   strong_rec_thresh: 0.5
   preferred:
     countries: [JP, US]  # shikairo and friends: favor Japanese releases

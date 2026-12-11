@@ -1,7 +1,5 @@
 # 55-fzf-theme.zsh — Catppuccin Mocha Lavender for fzf + default behavior
-# Theme lives in ~/.config/fzf/default-opts (single source of truth, shared
-# with tmux via FZF_DEFAULT_OPTS_FILE so run-shell popups get it too —
-# the tmux server env has no FZF_DEFAULT_OPTS when started detached).
+# theme lives in ~/.config/fzf/default-opts (single source of truth, shared with tmux via FZF_DEFAULT_OPTS_FILE)
 export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/default-opts"
 
 # Ctrl-T: files only, dotfiles included, no ./ prefix (global fd ignore applies)

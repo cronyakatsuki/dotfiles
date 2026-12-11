@@ -1,8 +1,6 @@
 # ~/.config/bat/config — default flags for bat
-# --paging=never: print straight to terminal (bat is used as fzf preview too,
-# where a pager would hang the pipe).
+# --paging=never: also used as fzf preview, a pager would hang the pipe
 --theme="Catppuccin Mocha"
 --paging=never
-# header shows file name, snip collapses long gaps, numbers = line numbers,
-# changes = git +/- markers on modified lines.
+# header=filename, snip=collapse gaps, numbers, changes=git markers
 --style=header,snip,numbers,changes

@@ -5,10 +5,7 @@ alias lt='eza --tree --level=2 --icons=auto'
 alias l='eza -lbF --icons=auto'
 
 # ---- fd defaults ----
-# --hidden: include dotfiles
-# NOTE: no --strip-cwd-prefix here — fd 10 makes it conflict with an explicit
-# path argument (cd ~/dotfiles && fd foo /etc would error). Default no-path
-# searches show the ./ prefix; drop it manually if it bothers you.
+# --hidden: include dotfiles; no --strip-cwd-prefix — fd 10 makes it conflict with explicit path args
 alias fd='fd --hidden'
 alias fdf='fd --type f --hidden'  # files only
 alias fdd='fd --type d --hidden'  # dirs only
