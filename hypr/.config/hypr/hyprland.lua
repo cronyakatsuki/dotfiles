@@ -23,10 +23,7 @@ hl.monitor({
 
 hl.config({
   render = {
-    direct_scanout = 0, -- DS verified engaging on this setup but bugged:
-    -- frame freezes + black flashes (NVIDIA, 2026-12-06).
-    -- content=game rules below still gate VRR-only
-    -- fullscreen game windows.
+    direct_scanout = 0, -- DS causes frame freezes/black flashes on this NVIDIA setup
     cm_auto_hdr = 0,
     non_shader_cm = 2,
   }
@@ -450,27 +447,18 @@ hl.window_rule({
   content = "game", -- content-type game → direct scanout eligible
 })
 
--- nested gamescope windows: declare game content so they are eligible for
--- direct scanout (needs render:non_shader_cm=2 for correct HDR metadata
--- passthrough; note: DS does not fix nested gamescope's 8-bit PQ buffers)
+-- nested gamescope: game content → scanout eligible (needs non_shader_cm=2 for HDR metadata)
 hl.window_rule({
   match = { class = "^(gamescope)$" },
   content = "game",
 })
 
--- Steam/proton game windows report class steam_app_<appid>: declare game
--- content so they are eligible for direct scanout too
+-- steam_app_<appid> windows: game content → scanout eligible too
 hl.window_rule({
   match = { class = "^(steam_app_[0-9]+)$" },
   content = "game",
 })
 
--- REMOVED 2026-12-06: the osu! DS automation (flip monitor to SDR while
--- osu! runs, restore HDR on close) — DS did engage end-to-end (verified:
--- solitary → CM check → scanout) but was bugged in practice: frame freezes
--- and intermittent black flashes on this NVIDIA setup, so DS is off. The
--- quickshell notification fix (unmap popup when empty) stays; the content=game
--- window rules stay (they gate VRR-only fullscreen game windows).
 
 hl.window_rule({
   name              = "clipse-scratchpad",
