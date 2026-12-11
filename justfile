@@ -1,10 +1,7 @@
 default:
     @just --list
 
-# stow every real package; skips repo-data dirs (daemon-configs, system).
-# NOTE: `stow */` is NOT safe here — the shell expands the glob, so stow gets
-# explicit args and stows even non-package data dirs (.stow-local-ignore at the
-# repo root is never read; stow only reads it from inside a package dir).
+# stow every real package, skipping data dirs (never `stow */` — the expanded glob would stow them too)
 stow-all:
     for d in */; do \
         case "$d" in daemon-configs/|system/) continue ;; esac; \
@@ -24,8 +21,7 @@ sync-daemon-configs:
     cp /usr/local/sbin/c922-preset-apply daemon-configs/sbin/
 
 # restore /etc daemon configs after a fresh distro install (needs sudo to write /etc)
-# NOTE: daemons are stopped first — coolercontrold/lactd overwrite these files with
-# their in-memory state on exit/restart, so restoring while running gets clobbered
+# daemons stopped first — coolercontrold/lactd clobber these files with in-memory state on exit
 restore-daemon-configs:
     sudo systemctl stop coolercontrold lactd || true
     sudo mkdir -p /etc/lact /etc/coolercontrol
@@ -63,11 +59,8 @@ packages-save:
     pacman -Qqet > system/packages-explicit.txt
     pacman -Qqem > system/packages-foreign.txt
 
-# regenerate system/dotfiles-packages.txt (the aggregate consumed by
-# packages-dotfiles-install): sorted union of system/packages/*.txt per section
-# (Repo/AUR/pip), then system/packages-base.txt appended verbatim.
-# Run after editing any system/packages/*.txt or packages-base.txt.
-# NOTE: shebang recipe (runs as one dash script) — dash-compatible.
+# regenerate system/dotfiles-packages.txt (union of system/packages/*.txt + packages-base.txt)
+# run after editing system/packages/*.txt
 packages-aggregate:
     #!/bin/sh
     set -eu
@@ -91,26 +84,21 @@ packages-aggregate:
     } > "$out"
     echo "wrote $out"
 
-# reinstall tracked packages after a fresh distro install (explicit = official repos,
-# foreign = AUR/local via paru). -Qqet is explicit-only, so it stays lean.
-# NOTE: targets passed via xargs -a, NOT stdin — paru 2.1.0 breaks reading targets
-# from stdin ("failed to reopen stdin: No such device or address")
+# reinstall tracked packages after a fresh distro install (explicit = repos, foreign = AUR)
+# targets via xargs -a, not stdin — paru 2.1.0 can't read targets from stdin
 packages-install:
     xargs -a system/packages-explicit.txt sudo pacman -S --needed
     xargs -a system/packages-foreign.txt paru -S --needed
 
-# install ONLY the packages needed by dotfiles configs (system/dotfiles-packages.txt).
-# repo + AUR in one paru pass; does NOT touch the full system explicit list.
-# After this, manual steps still required — see the file's Local/foreign section.
+# install only dotfiles-needed packages (system/dotfiles-packages.txt; repo+AUR in one paru pass)
+# manual steps still required — see the file's Local/foreign section
 packages-dotfiles-install:
     # strips inline comments + skips the pip section (pip names, not paru targets)
     awk '/^## pip/{skip=1; next} /^## /{skip=0; next} !skip {sub(/#.*/, ""); gsub(/^[ \t]+|[ \t]+$/, ""); if (NF) print}' system/dotfiles-packages.txt > /tmp/dotfiles-pkgs.txt
     xargs -a /tmp/dotfiles-pkgs.txt paru -S --needed
     rm /tmp/dotfiles-pkgs.txt
 
-# install plugin-manager content (plugin content, not packages — see
-# system/dotfiles-packages.txt): zap, tmux plugins via tpm, yazi plugins.
-# Safe to re-run; existing dirs/clones are left alone.
+# install plugin content (zap, tpm, yazi — see system/dotfiles-packages.txt); safe to re-run
 bootstrap:
     # zap (plugin content auto-clones on first interactive zsh)
     if [ ! -f "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh" ]; then \
@@ -126,8 +114,6 @@ bootstrap:
     # yazi plugins/flavors from package.toml
     cd $HOME/.config/yazi && ya pkg install
 
-# after restoring ~/.pi from a restic snapshot (nas/backblaze/drive repos may
-# contain the old MANAGED self-install), purge it so /usr/bin/pi stays the
-# system package. Safe no-op if the restore came from the clean local repo.
+# purge the old MANAGED pi self-install from restored restic snapshots so /usr/bin/pi stays the system package
 pi-purge-managed:
     rm -rf $HOME/.pi/agent/bin $HOME/.pi/agent/install
