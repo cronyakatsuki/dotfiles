@@ -4,8 +4,8 @@
 default:
   enable_loginctl_integration true
   enable_dbus_inhibit true
-  pre_suspend_command "pidof hyprlock || hyprlock"
-  prepare_sleep_command "pidof hyprlock || hyprlock"
+  pre_suspend_command "qs ipc call lockscreen lock"
+  prepare_sleep_command "qs ipc call lockscreen lock"
   monitor_gamepad true
   monitor_games true
   game_blacklist [ ]
@@ -27,7 +27,7 @@ default:
 
   lock_screen:
     timeout 300 # 5 minute(s)
-    command "pidof hyprlock || hyprlock"
+    command "qs ipc call lockscreen lock"
   end
 
   dpms:
