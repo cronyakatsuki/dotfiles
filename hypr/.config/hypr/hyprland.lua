@@ -46,7 +46,7 @@ local browser     = "zen.desktop"
 -------------------
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("uwsm app -- quickshell")
+  hl.exec_cmd("systemctl --user start quickshell.service")
   hl.exec_cmd("systemctl --user start stasis.service")
   hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
   hl.exec_cmd("clipse --listen")
@@ -205,7 +205,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(app .. " " .. terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(app .. " " .. browser))
-hl.bind(mainMod .. " + SHIFT + l", hl.dsp.exec_cmd(app .. " hyprlock"))
+hl.bind(mainMod .. " + SHIFT + l", hl.dsp.exec_cmd("qs ipc call lockscreen lock"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd(app .. " wlogout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(app .. " " .. fileManager))
