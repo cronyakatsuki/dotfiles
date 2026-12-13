@@ -72,7 +72,15 @@
             "enabled": false
         },
         "BetterFolders": {
-            "enabled": true
+            "enabled": true,
+            "sidebar": true,
+            "showFolderIcon": 1,
+            "keepIcons": false,
+            "closeAllHomeButton": false,
+            "closeAllFolders": false,
+            "forceOpen": false,
+            "closeServerFolder": false,
+            "sidebarAnim": true
         },
         "BetterGifAltText": {
             "enabled": true
@@ -84,13 +92,19 @@
             "enabled": true
         },
         "BetterRoleDot": {
-            "enabled": true
+            "enabled": true,
+            "bothStyles": false,
+            "copyRoleColorInProfilePopout": false
         },
         "BetterSessions": {
-            "enabled": true
+            "enabled": true,
+            "backgroundCheck": false
         },
         "BetterSettings": {
-            "enabled": true
+            "enabled": true,
+            "disableFade": true,
+            "eagerLoad": true,
+            "organizeMenu": true
         },
         "BetterUploadButton": {
             "enabled": true
@@ -99,13 +113,15 @@
             "enabled": true
         },
         "BlurNSFW": {
-            "enabled": true
+            "enabled": true,
+            "blurAmount": 10
         },
         "CallTimer": {
             "enabled": false
         },
         "CharacterCounter": {
-            "enabled": true
+            "enabled": true,
+            "colorEffects": true
         },
         "ClearURLs": {
             "enabled": true
@@ -117,7 +133,10 @@
             "enabled": false
         },
         "ConsoleJanitor": {
-            "enabled": true
+            "enabled": true,
+            "disableLoggers": false,
+            "disableSpotifyLogger": true,
+            "whitelistedLoggers": "GatewaySocket; Routing/Utils"
         },
         "ConsoleShortcuts": {
             "enabled": false
@@ -147,7 +166,10 @@
             "enabled": false
         },
         "Dearrow": {
-            "enabled": true
+            "enabled": true,
+            "hideButton": false,
+            "replaceElements": 0,
+            "dearrowByDefault": true
         },
         "Decor": {
             "enabled": false
@@ -168,7 +190,13 @@
             "enabled": false
         },
         "FakeNitro": {
-            "enabled": true
+            "enabled": true,
+            "enableStickerBypass": true,
+            "enableStreamQualityBypass": true,
+            "enableEmojiBypass": true,
+            "transformEmojis": true,
+            "transformStickers": true,
+            "transformCompoundSentence": false
         },
         "FakeProfileThemes": {
             "enabled": false
@@ -180,7 +208,8 @@
             "enabled": true
         },
         "FixImagesQuality": {
-            "enabled": true
+            "enabled": true,
+            "originalImagesInChat": false
         },
         "FixSpotifyEmbeds": {
             "enabled": true
@@ -201,7 +230,9 @@
             "enabled": false
         },
         "GameActivityToggle": {
-            "enabled": true
+            "enabled": true,
+            "location": "PANEL",
+            "oldIcon": false
         },
         "GifPaste": {
             "enabled": false
@@ -243,7 +274,10 @@
             "enabled": false
         },
         "MemberCount": {
-            "enabled": true
+            "enabled": true,
+            "memberList": true,
+            "toolTip": true,
+            "voiceActivity": true
         },
         "MentionAvatars": {
             "enabled": false
@@ -348,7 +382,11 @@
             "enabled": false
         },
         "PlatformIndicators": {
-            "enabled": true
+            "enabled": true,
+            "colorMobileIndicator": true,
+            "list": true,
+            "badges": true,
+            "messages": true
         },
         "PreviewMessage": {
             "enabled": false
@@ -384,7 +422,13 @@
             "enabled": false
         },
         "RoleColorEverywhere": {
-            "enabled": true
+            "enabled": true,
+            "chatMentions": true,
+            "memberList": true,
+            "voiceUsers": true,
+            "reactorsList": true,
+            "pollResults": true,
+            "colorChatMessages": false
         },
         "SecretRingToneEnabler": {
             "enabled": false
@@ -414,7 +458,11 @@
             "enabled": false
         },
         "ShowMeYourName": {
-            "enabled": true
+            "enabled": true,
+            "mode": "user-nick",
+            "friendNicknames": "dms",
+            "displayNames": false,
+            "inReplies": false
         },
         "ShowTimeoutDuration": {
             "enabled": false
@@ -600,7 +648,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1796499855971
+        "settingsSyncVersion": 1797093080143
     },
     "disableBackgroundOptimization": true
 }

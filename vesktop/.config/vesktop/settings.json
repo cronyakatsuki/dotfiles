@@ -7,5 +7,26 @@
         "en"
     ],
     "splashColor": "rgb(205, 214, 244)",
-    "splashBackground": "rgb(17, 17, 27)"
+    "splashBackground": "rgb(17, 17, 27)",
+    "hardwareAcceleration": true,
+    "hardwareVideoAcceleration": true,
+    "hardwareVideoEncoding": true,
+    "nativeTitleBar": true,
+    "staticTitle": false,
+    "enableMenu": false,
+    "enableShadow": true,
+    "enableRoundedCorners": true,
+    "enableSplashScreen": true,
+    "splashTheming": true,
+    "tray": true,
+    "clickTrayToShowHide": true,
+    "disableMinSize": false,
+    "disableSmoothScroll": false,
+    "enableTaskbarFlashing": false,
+    "openLinksWithElectron": false,
+    "autoStartMinimized": false,
+    "splashPixelated": false,
+    "webRTCIPHandlingPolicy": "default",
+    "appBadge": true,
+    "transparencyOption": "none"
 }
