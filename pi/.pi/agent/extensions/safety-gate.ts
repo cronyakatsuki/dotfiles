@@ -143,7 +143,7 @@ export default function (pi: ExtensionAPI) {
 		label: string,
 		detail: string,
 		approvalKey: string,
-		ctx: { hasUI: boolean; ui: any },
+		ctx: { hasUI: boolean; ui: { select(msg: string, options: string[]): Promise<string | undefined> } },
 	): Promise<boolean> {
 		if (approved.has(approvalKey)) return true;
 		if (!ctx.hasUI) {
@@ -161,8 +161,9 @@ export default function (pi: ExtensionAPI) {
 	pi.on("tool_call", async (event, ctx) => {
 		const tool = event.toolName;
 		// the input union only carries each key for its own tool, so I read it
-		// as a loose bag and coerce below
-		const input = (event.input ?? {}) as Record<string, unknown>;
+		// through this shape and coerce below
+		type ToolInput = { command?: unknown; path?: unknown; filePath?: unknown; file?: unknown };
+		const input = (event.input ?? {}) as ToolInput;
 		const deny = (reason: string) => ({ block: true as const, reason: `safety-gate: ${reason}` });
 
 		// ---- bash: danger + write + sensitive-read, one combined prompt ----
