@@ -160,7 +160,9 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("tool_call", async (event, ctx) => {
 		const tool = event.toolName;
-		const input = event.input ?? {};
+		// the input union only carries each key for its own tool, so I read it
+		// as a loose bag and coerce below
+		const input = (event.input ?? {}) as Record<string, unknown>;
 		const deny = (reason: string) => ({ block: true as const, reason: `safety-gate: ${reason}` });
 
 		// ---- bash: danger + write + sensitive-read, one combined prompt ----
@@ -204,7 +206,7 @@ export default function (pi: ExtensionAPI) {
 		// ---- reads: only secret-shaped paths ask; worst ones are blocked ----
 		const readTools = ["read", "read_symbol", "read_enclosing"];
 		if (readTools.includes(tool)) {
-			const path = String(input.path ?? input.filePath ?? "");
+			const path = String(input.path ?? input.filePath ?? input.file ?? "");
 			if (!path) return undefined;
 
 			if (cfg.blockedPaths.some((p) => path.includes(p))) {
