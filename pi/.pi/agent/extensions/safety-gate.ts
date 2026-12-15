@@ -18,7 +18,17 @@
  *    (.env, keys, tokens, auth files, password stores) asks first; the
  *    worst paths (.ssh/, .gnupg/) are hard-blocked for reads too.
  * 4. Universal write gate — write/edit to ANY path asks first, except the
- *    writeAllowlist (scratch like /tmp). This is the rule from 2026-12-14.
+ *    writeAllowlist (/dev/null) and diagnostic data artifacts (/tmp/*.log,
+ *    *.jsonl, *.json, *.csv, *.txt, *.md, *.png: samples/dumps go through
+ *    silently so data collection stays frictionless). Script files ask.
+ * 5. Script exec gate (2026-12-15) — bash running a script FILE
+ *    (python3 foo.py, bash foo.sh, node foo.js, …) asks first. Inline
+ *    transient code (python3 -c / heredoc analysis) does not match.
+ * 6. Config/system write gate (2026-12-15) — write/edit to user or system
+ *    configuration paths (~/.config/, dotfiles, /etc/, systemd, shell rc)
+ *    asks first under a dedicated "system/config path" label, enforced
+ *    regardless of confirmAllWrites. Runtime config CLIs (umbriel config
+ *    set/unset, gsettings, dconf write) are in dangerousPatterns.
  *
  * Prompts offer "Always (this session)" per exact command/path so long
  * tasks don't fatigue the user into rubber-stamping. Without a UI
@@ -48,6 +58,9 @@ interface SafetyGateConfig {
 	protectedPaths: string[]; // substrings; read AND write ask first
 	confirmAllWrites: boolean; // write/edit asks for every path outside the allowlist
 	writeAllowlist: string[]; // substrings; writes here go through without asking
+	diagnosticDataPathPattern: string; // path regex; matching writes pass silently (data artifacts)
+	scriptExecPatterns: string[]; // bash running a script file: run asks first
+	protectedWritePaths: string[]; // substrings; write/edit asks first (config/system), reads unaffected
 	blockWhenNoUI: boolean; // no dialog available: block instead of proceed
 }
 
@@ -75,6 +88,10 @@ const DEFAULT_CONFIG: SafetyGateConfig = {
 		String.raw`\bnpm\s+uninstall\b`,
 		// service shutdown
 		String.raw`\bsystemctl\s+(disable|stop|mask)\b`,
+		// runtime configuration changes (system/user config without a file write)
+		String.raw`\bumbriel\s+config\s+(set|unset)\b`,
+		String.raw`\bgsettings\s+(set|reset)\b`,
+		String.raw`\bdconf\s+(write|reset)\b`,
 	],
 	bashWritePatterns: [
 		// shell redirects (but not fd dupes like 2>&1 / 2>/dev/null: those
@@ -89,8 +106,8 @@ const DEFAULT_CONFIG: SafetyGateConfig = {
 		String.raw`\bpatch\s+`,
 		String.raw`\btruncate\s+`,
 		String.raw`\bln\s+(-[a-z]*s|-.*\s)?\S+\s+\S+`,
-		// heredocs write wherever the redirect points
-		String.raw`<<-?\s*['"]?\w+['"]?\s*$`,
+		// heredoc redirected to a file writes; bare `cmd <<EOF` (inline code) does not
+		String.raw`>\s*\S+[^|;&]*<<-?\s*['"]?\w+['"]?\s*$`,
 	],
 	sensitiveReadPatterns: [
 		// env / secret files
@@ -114,7 +131,15 @@ const DEFAULT_CONFIG: SafetyGateConfig = {
 	blockedPaths: [".ssh/", ".gnupg/"],
 	protectedPaths: [".env", "node_modules/", "/etc/"],
 	confirmAllWrites: true,
-	writeAllowlist: ["/tmp/", "/dev/null"],
+	writeAllowlist: ["/dev/null"],
+	// /tmp data artifacts (logs, samples, dumps) pass silently; scripts never do
+	diagnosticDataPathPattern: String.raw`^/tmp/[\w./+-]+\.(log|jsonl|json|csv|txt|md|png)$`,
+	// running a script FILE asks first; inline -c / heredoc analysis code does not match
+	scriptExecPatterns: [
+		String.raw`\b(python3?|bash|sh|zsh|fish|node|bun|deno|perl|ruby|lua)\b\s+[^\s;|&]*\.(py|sh|bash|zsh|fish|js|mjs|cjs|ts|pl|rb|lua)\b`,
+	],
+	// user/system configuration: write asks first ("direct say" = the dialog), reads unaffected
+	protectedWritePaths: [".config/", "dotfiles", ".local/bin/", ".bashrc", ".zshrc", ".profile", "/etc/", "systemd/"],
 	blockWhenNoUI: true,
 };
 
@@ -134,6 +159,15 @@ export default function (pi: ExtensionAPI) {
 	const danger = cfg.dangerousPatterns.map((p) => new RegExp(p, "i"));
 	const writes = cfg.bashWritePatterns.map((p) => new RegExp(p, "i"));
 	const sensitive = cfg.sensitiveReadPatterns.map((p) => new RegExp(p, "i"));
+	const scriptExec = cfg.scriptExecPatterns.map((p) => new RegExp(p, "i"));
+	const diagPath = new RegExp(cfg.diagnosticDataPathPattern, "i");
+	const writerVerbs = /\b(tee|install|patch|truncate)\b|\bsed\b.*(\s-i\b|--in-place)|\b(cp|mv|ln)\s+/;
+	// a bash command is diagnostic-data-only when every redirect target is a
+	// /tmp data artifact and no file-mover/writer verbs are involved
+	function isDiagnosticDataWrite(command: string): boolean {
+		const targets = [...command.matchAll(/(?:^|[^&\d])>>?\s*([^\s;|&]+)/g)].map((m) => m[1]);
+		return targets.length > 0 && targets.every((t) => diagPath.test(t)) && !writerVerbs.test(command);
+	}
 
 	// "Always (this session)" remembering: exact command text or exact path
 	const approved = new Set<string>();
@@ -171,7 +205,9 @@ export default function (pi: ExtensionAPI) {
 			const command = String(input.command ?? "");
 			const hits: string[] = [];
 			if (danger.some((p) => p.test(command))) hits.push("potentially destructive command");
-			if (writes.some((p) => p.test(command))) hits.push("command writes to files");
+			if (scriptExec.some((p) => p.test(command))) hits.push("command runs a script file");
+			if (writes.some((p) => p.test(command)) && !isDiagnosticDataWrite(command))
+				hits.push("command writes to files");
 			if (sensitive.some((p) => p.test(command))) hits.push("command touches secret-shaped paths");
 			if (hits.length === 0) return undefined;
 
@@ -190,6 +226,18 @@ export default function (pi: ExtensionAPI) {
 				return deny(`path "${path}" is forbidden`);
 			}
 			if (cfg.writeAllowlist.some((p) => path.includes(p))) return undefined;
+			if (diagPath.test(path)) return undefined; // /tmp diagnostic data artifacts
+
+			// system/user config: always asks, even with confirmAllWrites off
+			if (cfg.protectedWritePaths.some((p) => path.includes(p))) {
+				const okW = await confirmOnce(
+					`write to system/config path (${tool})`,
+					path,
+					`write:${path}`,
+					ctx,
+				);
+				if (!okW) return deny(`write to "${path}" blocked by user`);
+			}
 
 			const protectedHit = cfg.protectedPaths.some((p) => path.includes(p));
 			if (cfg.confirmAllWrites || protectedHit) {
