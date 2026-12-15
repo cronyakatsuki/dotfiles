@@ -3,12 +3,12 @@
  *
  * Adapted from /usr/lib/pi/examples/extensions/jev-router.ts to this user's model set:
  *
- * - The Jev classifier (opencode/jev-1.13, fallback opencode/jev-1.13-free) rates every new user
+ * - The Jev classifier (opencode/jev-1.14, fallback opencode/jev-1.13-free) rates every new user
  *   request into one of four tiers:
  *     trivial  -> opencode-go/glm-5.3-flash      (plans AND implements, stays put)
- *     routine  -> opencode-go/mimo-v2.6-pro      (plans AND implements, stays put)
+ *     routine  -> opencode-go/deepseek-v4.1-flash (1214 build; plans AND implements, stays put)
  *     hard     -> opencode-go/kimi-k3.1-pro      (plans AND implements, stays put)
- *     frontier -> opencode/gpt-6.1-sol plans, then after the first successful edit/write the
+ *     frontier -> opencode/gpt-6.2-sol plans, then after the first successful edit/write the
  *                 rest of the turn switches to opencode-go/kimi-k3.1-pro (single cache miss)
  * - If the classifier is unavailable or uncertain, falls back to `routine` (mimo-v2.6-pro).
  * - Compaction/summary and other out-of-loop (`direct`) requests go to opencode-go/glm-5.3-flash.
@@ -28,9 +28,9 @@ const GO = "opencode-go";
 const ZEN = "opencode";
 
 const TRIVIAL = "glm-5.3-flash";
-const ROUTINE = "mimo-v2.6-pro";
+const ROUTINE = "deepseek-v4.1-flash";
 const HARD = "kimi-k3.1-pro";
-const FRONTIER = "gpt-6.1-sol";
+const FRONTIER = "gpt-6.2-sol";
 const CHEAP = "glm-5.3-flash";
 
 /** Tools whose successful result means implementation has started. */
@@ -69,7 +69,7 @@ function editedThisTurn(messages: readonly Message[]): boolean {
 /** Tier for a new user request: rated by Jev, `routine` when unavailable or uncertain. */
 async function chooseTier(request: JevRequest, ctx: ExtensionContext): Promise<Tier> {
 	const jev =
-		ctx.modelRegistry.findOfType("classifier", ZEN === "opencode" ? "opencode" : "opencode", "jev-1.13") ??
+		ctx.modelRegistry.findOfType("classifier", "opencode", "jev-1.14") ??
 		ctx.modelRegistry.findOfType("classifier", "opencode", "jev-1.13-free");
 	if (!jev) return "routine";
 	const result = await ctx.modelRegistry.classify(
