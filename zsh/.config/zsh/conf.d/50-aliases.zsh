@@ -20,3 +20,6 @@ if [[ -x "$HOME/.local/bin/safe-edit" ]]; then
   alias se='safe-edit'
   alias se-conf='safe-edit'
 fi
+
+# ---- pacman+fzf ----
+alias fpr="pacman -Qqe | fzf --multi --preview 'pacman -Q --info {}' | tr '\n' ' ' | xargs -o sudo pacman -Rnsc"
