@@ -52,9 +52,11 @@
 
 import {
   isToolCallEventType,
+  withFileMutationQueue,
   type ExtensionAPI,
   type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
 import type {
   Api,
   AssistantMessage,
@@ -74,6 +76,7 @@ import {
   readdirSync,
   unlinkSync,
   realpathSync,
+  statSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, basename, resolve, relative } from "node:path";
@@ -165,6 +168,38 @@ function rotateBackups(file: string): void {
     }
   } catch {
     // readdir/rotation failure — ignore, backups are best-effort
+  }
+}
+
+interface BackupEntry {
+  path: string;
+  name: string;
+  mtimeMs: number;
+  size: number;
+}
+
+/** List backups for a file, oldest first (sorted by mtime, matching the CLI). */
+function listBackups(file: string): BackupEntry[] {
+  let target: string;
+  try {
+    target = realpathSync(file);
+  } catch {
+    target = resolve(file);
+  }
+  const bdir = getBackupDir(target);
+  if (!existsSync(bdir)) return [];
+  const base = basename(target);
+  try {
+    return readdirSync(bdir)
+      .filter((f: string) => f.startsWith(base + "."))
+      .map((f: string) => {
+        const p = `${bdir}/${f}`;
+        const st = statSync(p);
+        return { path: p, name: f, mtimeMs: st.mtimeMs, size: st.size };
+      })
+      .sort((a: BackupEntry, b: BackupEntry) => a.mtimeMs - b.mtimeMs);
+  } catch {
+    return [];
   }
 }
 
@@ -1139,6 +1174,115 @@ export default function (pi: ExtensionAPI) {
         }
       }
     }
+  });
+
+  // Restore/list backups for a file (undo an edit/write)
+  pi.registerTool({
+    name: "safe_edit_restore",
+    label: "Safe Edit Restore",
+    description:
+      "List or restore timestamped safe-edit backups for a file. Restoring creates a backup of the current file first, so the restore itself is undoable.",
+    promptSnippet: "List or restore safe-edit backups for a file",
+    promptGuidelines: [
+      "Use safe_edit_restore to undo a bad edit/write by restoring a previous safe-edit backup instead of copying backup files manually.",
+    ],
+    parameters: Type.Object({
+      action: Type.Union([Type.Literal("list"), Type.Literal("restore")]),
+      path: Type.String({ description: "File path to list/restore backups for" }),
+      backup: Type.Optional(
+        Type.Number({
+          description:
+            "1-based backup index, oldest first (as shown by action=list). Default: most recent backup.",
+        }),
+      ),
+    }),
+    async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
+      const rawPath = params.path.startsWith("@")
+        ? params.path.slice(1)
+        : params.path;
+      const requested = rawPath.startsWith("/")
+        ? rawPath
+        : resolve(ctx.cwd, rawPath);
+      let realPath: string;
+      try {
+        realPath = realpathSync(requested);
+      } catch {
+        realPath = resolve(requested);
+      }
+
+      const backups = listBackups(requested);
+      if (backups.length === 0) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `No safe-edit backups found for ${realPath}`,
+            },
+          ],
+          details: { path: realPath, backups: [] },
+        };
+      }
+
+      if (params.action === "list") {
+        const lines = backups
+          .map((b: BackupEntry, i: number) => {
+            const date = new Date(b.mtimeMs).toISOString().replace("T", " ").slice(0, 19);
+            return `${i + 1}. ${date} (${b.size} bytes) ${b.name}`;
+          })
+          .join("\n");
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Backups for ${realPath} (oldest first):\n${lines}`,
+            },
+          ],
+          details: { path: realPath, backups: backups.map((b: BackupEntry) => b.name) },
+        };
+      }
+
+      const index = params.backup ?? backups.length;
+      if (!Number.isInteger(index) || index < 1 || index > backups.length) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Invalid backup index ${index} (valid: 1-${backups.length}). Use action=list to view backups.`,
+            },
+          ],
+          isError: true,
+          details: { path: realPath, backups: backups.map((b: BackupEntry) => b.name) },
+        };
+      }
+      const selected = backups[index - 1];
+
+      return withFileMutationQueue(realPath, async () => {
+        const preRestoreBackup = createBackup(realPath);
+        if (preRestoreBackup) rotateBackups(realPath);
+        mkdirSync(dirname(realPath), { recursive: true });
+        copyFileSync(selected.path, realPath);
+        await commitIfManaged(realPath, ctx, sessionApproved);
+
+        const date = new Date(selected.mtimeMs).toISOString().replace("T", " ").slice(0, 19);
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Restored ${realPath} from ${selected.name} (${date})${
+                preRestoreBackup
+                  ? `; pre-restore state saved as ${basename(preRestoreBackup)}`
+                  : ""
+              }`,
+            },
+          ],
+          details: {
+            path: realPath,
+            restored: selected.name,
+            preRestoreBackup: preRestoreBackup ? basename(preRestoreBackup) : null,
+          },
+        };
+      });
+    },
   });
 
   // After tool execution, commit changes if managed
