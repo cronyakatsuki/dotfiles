@@ -6,6 +6,6 @@ NVD_BACKEND = "direct"
 # Native Wayland for Electron/CEF apps (ghostty is native already, this is for the rest)
 ELECTRON_OZONE_PLATFORM_HINT = "auto"
 XCURSOR_THEME = "catppuccin-mocha-rosewater-cursors"
-HYPRCURSOR_THEME = "catppuccin-mocha-rosewater-cursors"
+XCURSOR_SIZE = "24"
 # QT6 theme
 QT_QPA_PLATFORMTHEME = "qt6ct"
