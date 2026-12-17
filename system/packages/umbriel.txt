@@ -1,0 +1,23 @@
+# Deps for the umbriel session (umbriel + quickshell + scratchpads/keybinds).
+
+## Repo (pacman)
+quickshell
+stasis
+ghostty
+grim
+slurp
+wl-clipboard
+brightnessctl
+playerctl
+wireplumber
+networkmanager
+libnotify
+awww
+xdg-desktop-portal-umbriel
+xdg-desktop-portal-gtk
+
+## AUR (paru)
+clipse
+wiremix
+bluetuith
+stasis    # idle manager, started via systemctl --user start stasis.service
