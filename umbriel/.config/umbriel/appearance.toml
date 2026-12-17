@@ -1,0 +1,32 @@
+# Shade over a window while a modal dialog is attached to it.
+[animation.dialogs]
+dim = 0.3
+
+# Darken unfocused windows. For translucent unfocused windows, use a window rule
+# with match.is_focused = false and opacity instead.
+[animation.dim_unfocused]
+dim = 0.2
+
+[colors]
+background = "#1e1e2e"
+text_primary = "#cdd6f4"
+text_muted = "#b8c0e0"
+accent_primary = "#74c7ec"
+accent_secondary = "#f9e2af"
+warning = "#f9e2af"
+error = "#f38ba8"
+insert_hint = "#74c7ec"
+backdrop = "#11111b"
+shadow = "#11111b"
+
+[colors.border]
+focused = "#f5e0dc"
+unfocused = "#313244"
+outer = "#11111b"
+
+[appearance]
+opaque_fullscreen = false
+
+[appearance.blur]
+radius = 2
+passes = 3

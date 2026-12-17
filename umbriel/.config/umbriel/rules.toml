@@ -1,0 +1,89 @@
+# Blur windows over the cached wallpaper blur. Set blur_optimized = false to
+# include overlapping windows behind them, at a GPU cost on every frame that
+# moves anything behind them.
+[[window_rule]]
+blur = true
+blur_optimized = false
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true
+
+# Variable refresh and tearing for games in general
+[[window_rule]]
+match.app_id = "^(steam_app_.*|gamescope)$"
+vrr = "always"
+tearing = true
+
+# Keep matching windows visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
+[[window_rule]]
+match.app_id = "^keepassxc$"
+block_capture = true
+
+# [[window_rule]]
+# match.app_id = "^spotify$"
+# default_scratchpad = "music"
+
+# Give scratchpad windows their own border colors.
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#5C4A2AFF"
+
+# Frame the window being screencast; viewers never see the frame.
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#40C057FF"
+border_color_unfocused = "#40C057FF"
+
+# Leave an application that draws its own corners and shadow undecorated.
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]TextEditor$"
+border_width = 0
+corner_radius = 0
+shadow = false
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Darken the output below a launcher while it is visible:
+[[layer_rule]]
+match.namespace = "^applauncher$"
+dim_behind = 0.5
+blur = true
+blur_optimized = false
+# Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
+
+# Darken the screen and blur behind polkit
+[[layer_rule]]
+match.namespace = "^polkit$"
+dim_behind = 0.5
+blur = true
+blur_optimized = false
+
+# Keep notifications visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
+[[layer_rule]]
+match.namespace = "^quickshell-notification$"
+block_capture = true

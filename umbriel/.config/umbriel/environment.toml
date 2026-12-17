@@ -1,0 +1,11 @@
+[environment]
+__GLX_VENDOR_LIBRARY_NAME = "nvidia"
+LIBVA_DRIVER_NAME = "nvidia"
+# VA-API backend for when libva-nvidia-driver gets installed (video accel phase)
+NVD_BACKEND = "direct"
+# Native Wayland for Electron/CEF apps (ghostty is native already, this is for the rest)
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+XCURSOR_THEME = "catppuccin-mocha-rosewater-cursors"
+HYPRCURSOR_THEME = "catppuccin-mocha-rosewater-cursors"
+# QT6 theme
+QT_QPA_PLATFORMTHEME = "qt6ct"

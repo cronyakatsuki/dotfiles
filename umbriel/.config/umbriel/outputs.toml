@@ -1,0 +1,12 @@
+[output.DP-2]
+mode = "2560x1440@180"
+position = [0, 0]
+scale = 1
+vrr = "always"
+tearing = true
+hdr = "on"
+bit_depth = 10
+sdr_transfer = "gamma22"                                   # Or "srgb" for piecewise SDR decoding in HDR.
+color_profile = "edid"                                     # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+sdr_gamut = "srgb"                                         # Map untagged SDR into the panel gamut; "native" stages no mapping.
+workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']

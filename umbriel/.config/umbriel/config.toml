@@ -1,0 +1,42 @@
+[include]
+files = [
+  "environment.toml",
+  "outputs.toml",
+  "appearance.toml",
+  "keybindings.toml",
+  "rules.toml",
+]
+
+[include.optional]
+files = []
+
+# general settings
+[general]
+autostart = [
+  "systemctl start --user quickshell.service",
+  "systemctl start --user stasis.service",
+  "clipse --listen",
+  "awww-daemon",
+]
+xwayland_native_resolution = true
+nvidia_sync_workaround = false
+
+# Input settings
+[input.keyboard]
+layout = "hr"
+variant = "us"
+
+[input.mouse]
+accel_profile = "flat"
+
+[input.cursor]
+theme = "catppuccin-mocha-rosewater-cursors"
+size = 36
+
+# Layout settings
+[layout]
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+default_extent_fraction = 0.75
+center_focused = "always"
