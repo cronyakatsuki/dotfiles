@@ -71,16 +71,12 @@ blur_optimized = false
 [[layer_rule]]
 match.namespace = "^applauncher$"
 dim_behind = 0.5
-blur = true
-blur_optimized = false
 # Window rules accept dim_behind too: https://docs.noctalia.dev/umbriel/window-rules-appearance/#dim-behind
 
 # Darken the screen and blur behind polkit
 [[layer_rule]]
 match.namespace = "^polkit$"
 dim_behind = 0.5
-blur = true
-blur_optimized = false
 
 # Keep notifications visible locally but absent from screenshots and recordings.
 # https://docs.noctalia.dev/umbriel/layer-rules/#hide-a-layer-from-screenshots
