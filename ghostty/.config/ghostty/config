@@ -81,7 +81,7 @@ resize-overlay = never
 mouse-hide-while-typing = true
 
 # ── Background opacity ──────────────────────────────────────────────
-background-opacity = 0.9
+background-opacity = 0.6
 background-blur = true
 
 
