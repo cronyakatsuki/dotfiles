@@ -28,5 +28,9 @@ outer = "#11111b"
 opaque_fullscreen = false
 
 [appearance.blur]
-radius = 2
-passes = 3
+radius = 1
+passes = 1
+brightness = 0.8
+contrast = 0.8
+noise = 0.06
+saturation = 0.6
