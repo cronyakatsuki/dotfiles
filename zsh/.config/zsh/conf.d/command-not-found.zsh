@@ -1,4 +1,4 @@
-# 45-command-not-found.zsh — Command not found handler via pkgfile
+# command-not-found.zsh — Command not found handler via pkgfile
 # Uses pkgfile to search CachyOS repos for the missing command.
 # Run: pkgfile -u  (as root) to update the database.
 

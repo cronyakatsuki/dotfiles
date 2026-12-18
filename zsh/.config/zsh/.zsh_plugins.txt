@@ -1,0 +1,27 @@
+# Zephyr framework
+using:mattmc3/zephyr path:plugins
+color
+completion
+compstyle
+confd
+directory
+editor
+environment
+history
+prompt
+zfunctions
+
+# Fix ordering so that syntax highlighting actually works
+zdharma-continuum/fast-syntax-highlighting
+autosuggest
+
+# Omz git aliases
+getantidote/use-omz
+ohmyzsh/ohmyzsh path:plugins/git
+
+# Standalone plugins which are amazing
+zsh-users/zsh-completions
+zsh-users/zsh-history-substring-search
+MichaelAquilina/zsh-you-should-use
+kutsan/zsh-system-clipboard
+hlissner/zsh-autopair
