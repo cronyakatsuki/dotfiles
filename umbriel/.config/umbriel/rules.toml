@@ -51,6 +51,21 @@ border_width = 0
 corner_radius = 0
 shadow = false
 
+
+# Open apps in specific workspaces
+[[window_rule]]
+match.app_id = "^(zen|.*Betterbird)$"
+default_workspace = 1
+[[window_rule]]
+match.app_id = "^vesktop$"
+default_workspace = 4
+[[window_rule]]
+match.app_id = "^(.*Stremio|hayase)"
+default_workspace = 5
+[[window_rule]]
+match.app_id = "^(.*steam|.*faugus-launcher|.*lutris|.*es-de)$"
+default_workspace = 6
+
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/
