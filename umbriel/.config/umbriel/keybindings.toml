@@ -4,6 +4,7 @@
 "Mod+B" = { action = "spawn MOZ_DISABLE_RDD_SANDBOX=1 zen-browser", repeat = false }
 "Mod+D" = { action = "spawn qs ipc call applauncher toggle", repeat = false }
 "Mod+N" = { action = "spawn qs ipc call notifications toggle", repeat = false }
+"Mod+S" = { action = "spawn qs ipc call audio-output-menu toggle", repeat = false }
 "Mod+Shift+E" = { action = "spawn qs ipc call power-menu toggle", repeat = false }
 "Mod+Shift+L" = { action = "spawn qs ipc call lockscreen lock", repeat = false }
 "Mod+Shift+Q" = { action = "window-close", repeat = false }
