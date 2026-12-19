@@ -48,5 +48,15 @@ use = "yazi-rs/plugins:mount"
 rev = "1ef5fe0"
 hash = "f0dcc0ea71d5c59ce0d527f4b8a3937b"
 
+[[plugin.deps]]
+use = "Sonico98/exifaudio"
+rev = "4506f9d"
+hash = "4761fffb60a12d37096c34a356380cdf"
+
+[[plugin.deps]]
+use = "goon/omni-trash"
+rev = "3c2a992"
+hash = "6e5bf967707c8c9b6495cf5863ff497f"
+
 [flavor]
 deps = []

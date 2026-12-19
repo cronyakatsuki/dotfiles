@@ -7,21 +7,24 @@ show_symlink = false
 # ouch — archive preview
 [[plugin.prepend_previewers]]
 mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}"
-run  = "ouch"
+run = "ouch"
+[[plugin.prepend_previewers]]
+mime = "audio/*"
+run = "exifaudio"
 
 # ouch — decompression opener
 [opener]
 extract = [
-	{ run = 'ouch d -y "$@"', desc = "Extract here with ouch", for = "unix" },
+  { run = 'ouch d -y "$@"', desc = "Extract here with ouch", for = "unix" },
 ]
 
 # git — fetchers for file status
 [[plugin.prepend_fetchers]]
-url   = "*"
-run   = "git"
+url = "*"
+run = "git"
 group = "git"
 
 [[plugin.prepend_fetchers]]
-url   = "*/"
-run   = "git"
+url = "*/"
+run = "git"
 group = "git"
